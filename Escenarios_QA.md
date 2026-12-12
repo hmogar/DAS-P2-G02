@@ -20,13 +20,13 @@
 
 *Requisito:* el sistema debe resolver las consultas a la base de datos con un tiempo de respuesta y un consumo de recursos que permitan atender la carga esperada sin llegar a saturarse.
 
-| QA | Parte del sistema afectada | Prioridad | Escenarios |
-| --- | --- | --- | --- |
-| Performance efficiency | Base de datos | (H, M) | **SC2.1:** Cuando los usuarios del sistema lanzan **100 consultas por segundo** (carga esperada de referencia) en operación normal, la base de datos las resuelve con una latencia media **≤ 200 ms** y un percentil 95 **≤ 500 ms**. |
-| | | (H, H) | **SC2.2:** Cuando la carga sube a **300 consultas por segundo** (3 × la referencia) durante **10 min**, la base de datos mantiene un percentil 95 de latencia **≤ 1 s**, con **0 %** de consultas rechazadas o con error por saturación. |
-| | | (M, M) | **SC2.3:** Cuando se ejecuta una consulta de mayor coste (por ejemplo, con agregación sobre gran volumen de datos) en operación normal, la base de datos la completa en **≤ 2 s**. La latencia media del resto de consultas aumenta **≤ 20 %** durante su ejecución. |
-| | | (H, M) | **SC2.4:** Cuando la base de datos atiende la carga de referencia de forma sostenida durante **1 h**, el uso medio de CPU del servidor es **≤ 70 %** y el de memoria **≤ 80 %**, sin crecimiento sostenido de ninguno de los dos. |
-| | | (H, H) | **SC2.5:** Cuando la carga alcanza **1.000 consultas por segundo** (10 × la referencia) durante **5 min**, la base de datos no se satura (**0** caídas del servicio) y responde o rechaza peticiones de forma controlada. Recupera una latencia media **≤ 200 ms** en **≤ 60 s** tras volver a la carga de referencia. |
+| QA                     | Parte del sistema afectada | Prioridad | Escenarios                                                                                                                                                                                                                                                                                                             |
+| ---------------------- | -------------------------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Performance efficiency | Base de datos              | (H, M)    | **SC2.1:** Cuando los usuarios del sistema lanzan **100 consultas por segundo** (carga esperada de referencia) en operación normal, la base de datos las resuelve con una latencia media **≤ 200 ms** y un percentil 95 **≤ 500 ms**.                                                                                  |
+|                        |                            | (H, H)    | **SC2.2:** Cuando la carga sube a **300 consultas por segundo** (3 × la referencia) durante **10 min**, la base de datos mantiene un percentil 95 de latencia **≤ 1 s**, con **0 %** de consultas rechazadas o con error por saturación.                                                                               |
+|                        |                            | (M, M)    | **SC2.3:** Cuando se ejecuta una consulta de mayor coste (por ejemplo, con agregación sobre gran volumen de datos) en operación normal, la base de datos la completa en **≤ 2 s**. La latencia media del resto de consultas aumenta **≤ 20 %** durante su ejecución.                                                   |
+|                        |                            | (H, M)    | **SC2.4:** Cuando la base de datos atiende la carga de referencia de forma sostenida durante **1 h**, el uso medio de CPU del servidor es **≤ 70 %** y el de memoria **≤ 80 %**, sin crecimiento sostenido de ninguno de los dos.                                                                                      |
+|                        |                            | (H, H)    | **SC2.5:** Cuando la carga alcanza **1.000 consultas por segundo** (10 × la referencia) durante **5 min**, la base de datos no se satura (**0** caídas del servicio) y responde o rechaza peticiones de forma controlada. Recupera una latencia media **≤ 200 ms** en **≤ 60 s** tras volver a la carga de referencia. |
 
 ---
 
@@ -34,13 +34,13 @@
 
 *Requisito:* el sistema debe conservar toda solicitud de alta o baja recibida aunque el módulo de suscripciones falle, de modo que pueda procesarse cuando el módulo se restablezca.
 
-| QA | Parte del sistema afectada | Prioridad | Escenarios |
-| --- | --- | --- | --- |
-| Reliability (Fault tolerance) | Módulo de suscripciones | (H, M) | **SC3.1:** Cuando un usuario envía una solicitud de **alta o de baja** mientras el módulo de suscripciones está caído, el sistema la conserva en estado pendiente hasta que el módulo se restablezca. Se pierden **0** solicitudes (retención del **100 %** de las altas y de las bajas). |
-| | | (H, M) | **SC3.2:** Cuando el módulo de suscripciones se restablece tras un fallo de **30 min** durante el cual se recibieron **100 solicitudes** (altas y bajas), el sistema procesa el **100 %** de las pendientes en **≤ 5 min** desde el restablecimiento. |
-| | | (H, H) | **SC3.3:** Cuando el módulo de suscripciones falla **mientras procesa** una solicitud de alta o baja, la solicitud no se pierde ni queda a medias. Vuelve a estado pendiente y se procesa tras el restablecimiento (**0** solicitudes perdidas, **0** en estado inconsistente). |
-| | | (M, H) | **SC3.4:** Cuando el módulo permanece caído **24 h** y se reciben **1.000 solicitudes** en ese periodo, el sistema conserva el **100 %** de ellas (**0** pérdidas) y las procesa todas tras el restablecimiento. |
-| | | (M, M) | **SC3.5:** Cuando un mismo usuario envía una solicitud de alta y después una de baja mientras el módulo está caído, el sistema conserva ambas (**0** pérdidas) y las procesa tras el restablecimiento (**100 %** procesadas). *El requisito no define el orden de procesamiento.* |
+| QA                            | Parte del sistema afectada | Prioridad | Escenarios                                                                                                                                                                                                                                                                                |
+| ----------------------------- | -------------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Reliability (Fault tolerance) | Módulo de suscripciones    | (H, M)    | **SC3.1:** Cuando un usuario envía una solicitud de **alta o de baja** mientras el módulo de suscripciones está caído, el sistema la conserva en estado pendiente hasta que el módulo se restablezca. Se pierden **0** solicitudes (retención del **100 %** de las altas y de las bajas). |
+|                               |                            | (H, M)    | **SC3.2:** Cuando el módulo de suscripciones se restablece tras un fallo de **30 min** durante el cual se recibieron **100 solicitudes** (altas y bajas), el sistema procesa el **100 %** de las pendientes en **≤ 5 min** desde el restablecimiento.                                     |
+|                               |                            | (H, H)    | **SC3.3:** Cuando el módulo de suscripciones falla **mientras procesa** una solicitud de alta o baja, la solicitud no se pierde ni queda a medias. Vuelve a estado pendiente y se procesa tras el restablecimiento (**0** solicitudes perdidas, **0** en estado inconsistente).           |
+|                               |                            | (M, H)    | **SC3.4:** Cuando el módulo permanece caído **24 h** y se reciben **1.000 solicitudes** en ese periodo, el sistema conserva el **100 %** de ellas (**0** pérdidas) y las procesa todas tras el restablecimiento.                                                                          |
+|                               |                            | (M, M)    | **SC3.5:** Cuando un mismo usuario envía una solicitud de alta y después una de baja mientras el módulo está caído, el sistema conserva ambas (**0** pérdidas) y las procesa tras el restablecimiento (**100 %** procesadas). *El requisito no define el orden de procesamiento.*         |
 
 ---
 
@@ -86,14 +86,14 @@ Genera un documento estructurado en Markdown que contenga la tabla de los QA con
 
 | Nº  | Archivo              | Contenido                                                                        | Uso en este análisis                                                                                              |
 | :-: | -------------------- | -------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-|  1  | `QA.md`              | rQA: QA1, QA2, QA3 y QA4 (requisitos reformulados y clasificación ISO 25010)     | **Fuente única** de los requisitos de los que se derivan los escenarios                                           |
+|  1  | `QA.md`              | rQA: QA1, QA2 y QA3 (requisitos reformulados y clasificación ISO 25010)          | **Fuente única** de los requisitos de los que se derivan los escenarios                                           |
 |  2  | `DAS-P2-2026.pdf`    | Enunciado de la Práctica 2 (ATAM): roles, pasos, entrega, evaluación y uso de IA | Referencia metodológica: medibilidad, mínimo de 3 escenarios por QA y parte del sistema, restricción de uso de IA |
 |  3  | `DAS-Tema4-2026.pdf` | Tema 4, Evaluación de Arquitecturas Software (42 diapositivas)                   | Referencia de formato: diapositivas 15, 29, 30 y 31                                                               |
 
 
 ## 4. Respuesta de la IA
 
-**Resumen ejecutivo.** Se analizaron los **4 rQA** de `QA.md` (QA1–QA4), sin omitir ninguno. Se extrajeron **21 escenarios**: 6 de flujo principal, 7 de flujo alternativo o excepción y 8 de caso de borde.
+**Resumen ejecutivo.** Se analizaron los **3 rQA** de `QA.md` (QA1–QA3), sin omitir ninguno. Se extrajeron **15 escenarios**.
 
 El desarrollo completo de la respuesta (tablas de escenarios y notas de aclaración) está en la **Parte 1** de este mismo documento.
 
@@ -103,62 +103,8 @@ El desarrollo completo de la respuesta (tablas de escenarios y notas de aclaraci
 **Cambios**: Ha realizado la revisión de la respuesta de la inteligencia artificial. Muchos de los escenarios le han parecido correctos, aunque otros se han reescrito para mantenerlos más simples. 
 
 Antiguo:
- **SC1.5:** Cuando un usuario no autorizado realiza **100 intentos de acceso por minuto** durante **10 min** al apartado de estadísticas, el módulo deniega el **100 %** de ellos. Los accesos autorizados simultáneos mantienen su tiempo de respuesta con un incremento **≤ 20 %** respecto a condiciones normales. 
+**SC3.1:** Cuando un usuario envía una solicitud de **alta** mientras el módulo de suscripciones está caído, el sistema la conserva en estado pendiente hasta que el módulo se restablezca. Se pierden **0** solicitudes de alta (retención del **100 %**).
 
 Nuevo:
-**SC1.5:** Cuando un usuario no autorizado realiza **100 intentos de acceso por minuto** durante **10 min** al apartado de estadísticas, el módulo deniega el **100 %** de ellos. Para el resto de usuarios autorizados, los tiempos de respuesta no se vean incrementados más de un 20%
+**SC3.1:** Cuando un usuario envía una solicitud de **alta o de baja** mientras el módulo de suscripciones está caído, el sistema la conserva en estado pendiente hasta que el módulo se restablezca. Se pierden **0** solicitudes (retención del **100 %** de las altas y de las bajas).
 
-## 6. Segunda iteración: cambios sobre los escenarios
-
-### 6.1 IA utilizada
-
-- **Modelo:** Claude Sonnet 5.5
-- **Proveedor:** Anthropic
-
-### 6.2 Prompts utilizados
-
-Extracto literal de las instrucciones de cambio:
-
-```text
-Quiero que leas la practica y nuestros archivos y hagas los siguientes cambios: 
-
-* Reduce en 1 el numero de escenarios de QA, quita el que menos sentido tenga o menor valor aporte
-* Si hay algun QA relacionado con el modulo de estadisticas hay que quitarlo, no pude estar.
-* Mira que estas 4 cosas esten presentes en los documentos: QA, Sensivity points, la tabla de riesgos y los treads off. Este punto es muy importante que se cumpla. SI no es asi, indicame que falta y lo añadimos
-```
-
-```text
-Vale, si todo esta cambiado renumera todo
-```
-
-### 6.3 Documentos consultados
-
-| Nº | Archivo | Uso en esta iteración |
-| :-: | --- | --- |
-| 1 | `DAS-P2-2026.pdf` | Comprobación de los requisitos del enunciado |
-| 2 | `QA.md` | Modificado: se elimina el QA de estadísticas y se renumera |
-| 3 | `Escenarios_QA.md` | Modificado: eliminación, fusión y renumeración |
-| 4 | `Evaluación de escenarios.md` | Modificado para mantener la coherencia con los escenarios |
-
-### 6.4 Respuesta de la IA
-
-- Se elimina el QA de estadísticas (antiguo QA1, SC1.1-SC1.5).
-- Se fusiona el escenario de baja (antiguo SC4.2) en el de alta (antiguo SC4.1): ambos tenían el mismo estímulo, respuesta, medida y solución.
-- Quedan **3 QA** y **15 escenarios** (5 por QA).
-- Están presentes los escenarios de QA, los sensitivity points, la tabla de riesgos y los trade-offs.
-- Se renumera todo. Las secciones 2 a 5 usan la numeración antigua.
-
-| Numeración antigua | Numeración nueva |
-| --- | --- |
-| QA2, QA3, QA4 | QA1, QA2, QA3 |
-| SC2.1-SC2.5 | SC1.1-SC1.5 |
-| SC3.1-SC3.5 | SC2.1-SC2.5 |
-| SC4.1 y SC4.2 | SC3.1 |
-| SC4.3-SC4.6 | SC3.2-SC3.5 |
-
-La Parte 1 de este documento recoge el resultado de esta iteración.
-
-### 6.5 Revisiones realizadas a la respuesta de la IA
-
-**Autor**: [pendiente]
-**Cambios**: [pendiente de revisión]
