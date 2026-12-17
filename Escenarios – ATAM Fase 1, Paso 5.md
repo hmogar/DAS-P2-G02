@@ -2,8 +2,6 @@
 
 ## Parte 1: Utility tree y escenarios de calidad por rQA
 
-A continuación se presenta el *utility tree* en formato de una tabla por cada requisito de atributo de calidad (`rQA`) definido en `QA.md`, sin subtipos ni subcaracterísticas, para mantener la coherencia con la clasificación ISO/IEC 25010:2023 del Paso 2.
-
 **Leyenda de prioridades:** cada escenario se prioriza con un par `(Importancia para el negocio, Dificultad/riesgo técnico)` usando los valores **H** (alta), **M** (media) y **L** (baja).
 
 ---
@@ -100,5 +98,37 @@ Analiza exhaustivamente todos los documentos de rQA adjuntos en esta conversaci�
 </instrucciones>
 
 <formato_salida>
-Genera un documento estructurado en Markdown que contenga una tabla por cada QA con sus posibles escenarios y las notas de aclaración correspondientes. Las tablas deben de tener un pie de tabla con la numeracion correspondiente.
+Genera un documento estructurado en Markdown que contenga una tabla por cada QA con sus posibles escenarios. Las tablas deben de tener un pie de tabla con la numeracion correspondiente.
 </formato_salida>
+```
+
+### 3. Documentos adjuntos al prompt
+
+| Nº  | Archivo              | Contenido                                                                            | Uso en este análisis                                                                                              |
+| :-: | -------------------- | ------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------- |
+|  1  | `QA.md`              | rQA: QA1, QA2 y QA3 (requisitos reformulados y clasificación ISO/IEC 25010:2023)     | **Fuente única** de los requisitos de los que se derivan los escenarios                                           |
+|  2  | `DAS-P2-2026.pdf`    | Enunciado de la Práctica 2 (ATAM): roles, pasos, entrega, evaluación y uso de IA     | Referencia metodológica: medibilidad, mínimo de 3 escenarios por QA y parte del sistema, restricción de uso de IA |
+|  3  | `DAS-Tema4-2026.pdf` | Tema 4, Evaluación de Arquitecturas Software (42 diapositivas)                       | Referencia de formato: diapositivas 15, 29, 30 y 31                                                               |
+
+*Tabla 4: Documentos adjuntos al prompt.*
+
+### 4. Respuesta de la IA
+
+**Resumen ejecutivo.** Se analizaron los **3 rQA** de `QA.md` (QA1–QA3), sin omitir ninguno. Se extrajeron **15 escenarios**.
+
+La **respuesta literal de la IA** es el propio contenido de la **Parte 1** de este documento, **exceptuando**:
+
+- Los cambios realizados sobre esa salida (registrados en la sección 5).
+- La tabla de documentos adjuntos al prompt (sección 3).
+- El propio registro de revisión (sección 5).
+
+### 5. Revisiones realizadas a la respuesta de la IA
+
+**Autor:** Héctor Moreno García
+**Cambios:** Ha realizado la revisión de la respuesta de la inteligencia artificial. Muchos de los escenarios le han parecido correctos, mientras que otros se han reescrito para ajustarlos y completarlos o simplificar su redacción.
+
+| Escenario | Antiguo | Nuevo |
+| :---: | --- | --- |
+| **SC3.1** | Cuando un usuario envía una solicitud de **alta** mientras el módulo de suscripciones está caído, el sistema la conserva en estado pendiente hasta que el módulo se restablezca. Se pierden **0** solicitudes de alta (retención del **100 %**). | Cuando un usuario envía una solicitud de **alta o de baja** mientras el módulo de suscripciones está caído, el sistema la conserva en estado pendiente hasta que el módulo se restablezca. Se pierden **0** solicitudes (retención del **100 %** de las altas y de las bajas). |
+
+*Tabla 5: Registro de revisiones humanas realizadas sobre la respuesta de la IA.*
